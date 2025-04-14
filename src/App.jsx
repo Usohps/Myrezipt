@@ -2,60 +2,36 @@ import React from "react";
 import { Link } from "react-scroll";
 import navLinks from "../src/mockdata/navLinks";
 import PricingSection from "./components/Pricing";
+import Navbar from "./components/Navbar";
+import InteractiveCard from "./components/Features";
 function App() {
   return (
     <>
-      <nav className="flex items-center p-4 bg-[#11112A] text-white fixed top-0 w-full z-50">
-        <div className="w-full  flex items-center justify-between px-16">
-          <div>
-            <img src="/mylogo.svg" alt="Company Logo" />
-          </div>
-          {navLinks.map(({ name, id }) => (
-            <Link
-              key={id}
-              to={id}
-              smooth={true}
-              duration={500}
-              offset={-80} // adjust based on your navbar height
-              className="cursor-pointer hover:text-blue-300  transition"
-              activeClass="text-blue-400 font-bold"
-              spy={true}
-            >
-              {name}
-            </Link>
-          ))}
-          <div className="hidden md:flex item-center justify-center gap-8 w-1/3">
-            <button>Sign in</button>
-            <button className=" outline-none bg-gradient-to-r md:w-[150px]  from-[#776AFE] to-[#5045E6] p-2 rounded-3xl">
-              Get Started
-            </button>
-          </div>
-        </div>
-      </nav>
+      <Navbar/>
       <div
         id="home"
-        className=" p-12 md:p-0 flex flex-col items-center justify-center bg-herobg min-h-screen w-full bg-cover bg-center"
+        className=" md:p-0 flex flex-col items-center justify-center bg-herobg min-h-screen w-full bg-cover bg-center"
       >
         <div className="container mt-12 lg:mt-0  md:mt-32  relative flex flex-col-reverse md:flex-col lg:flex-row justify-between items-center">
-          <div className="w-full lg:w-[800px]   space-y-6">
-            <div className=" border border-[#FFFFFF ] rounded-lg w-[280px] text-[#FFFFFF] p-2">
+          <div className="w-full lg:w-[800px] text-center lg:text-left   space-y-6">
+            <div className=" border border-[#FFFFFF ] m-auto lg:m-0 rounded-lg w-[280px] text-[#FFFFFF] p-2">
               <p>#1 RECIEPT MANAGEMENT TOOL</p>
             </div>
             <h1 className="text-[#FFFFFF] md:text-4xl lg:text-7xl text-4xl">
-              Never Lose a Receipt Again, Secure Your Purchase Proof Digitally!
+              Never Lose a Receipt Again, Secure Your Proof of Purchase  Digitally!
             </h1>
             <p className="text-[#FFFFFF] text-xl md:w-[500px]">
               Store, access, and retrieve your your proof of ownership anytime,
               anywhere. Hassle free & secure.
             </p>
             <div className="flex md:items-center flex-col-reverse md:flex-row gap-6">
-              <button className=" outline-none bg-gradient-to-r w-full md:w-[300px]  from-[#776AFE] to-[#5045E6] p-2 rounded-3xl">
+              <button className=" outline-none bg-gradient-to-r w-[500px] md:w-[300px]  from-[#776AFE] to-[#5045E6] p-2 rounded-xl">
                 Try Myrezipt for free
               </button>
               <img src="/users.svg" className="w-32" alt="users face display" />
             </div>
           </div>
-          <div>
+          <div className=" animate-pulse translate-x-1 transition-all ease-in-out">
             <img src="/hero_image.svg" alt="" />
           </div>
         </div>
@@ -125,7 +101,7 @@ function App() {
         id="features"
         className="h-screen bg-[#11112A] flex items-center justify-center"
       >
-        <h1 className="text-4xl">Contact Us</h1>
+        <InteractiveCard/>
       </section>
       {/* Footer Section */}
       <footer className="bg-[#11112A] border-t-2  border-t-gray-400 pt-6 text-white">
@@ -135,7 +111,7 @@ function App() {
               <img src="/mylogo.svg" alt="Company Logo" />
             </div>
             <p className="md:text-xl text-sm">
-              MyRezipt is a secure platform where sellers can upload gadgets and
+              MyRezipt is a secure platform where sellers can upload proof of ownership for gadgets, and
               buyers can access them anytime, no paper, no stress.
             </p>
           </div>
@@ -161,7 +137,13 @@ function App() {
               <h2>Contact US</h2>
               <p>+234-------</p>
               <p>hello@myrezipt.com</p>
+              <div>
+              <h2>Legal</h2>
+              <p>Privacy Policy</p>
+              <p>Terms and Conditions</p>
             </div>
+            </div>
+           
             <div>
               <h2>Location</h2>
               <p>+234-------</p>
