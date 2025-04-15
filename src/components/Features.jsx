@@ -1,10 +1,4 @@
 
-import {
-  FaUpload,
-  FaShareAlt,
-  FaCheckCircle,
-  FaFileAlt,
-} from "react-icons/fa";
 import GlowCard from "./GlowCard";
 
 const cardData = [
@@ -12,32 +6,32 @@ const cardData = [
     title: "Signup and upload Receipt.",
     description:
       "Sign up on receipt.it, fill sign-up details, upload the proof of purchase and assign it to the buyer.",
-    icon: FaUpload,
+    iconSrc: "/profile.svg",
   },
   {
     title: "Invite buyer with unique link.",
     description:
       "Share unique link to buyer so they can log in to get access to their proof of ownership.",
-    icon: FaShareAlt,
+      iconSrc: "/receive-square.svg",
   },
   {
     title: "Confirm and secure proof of ownership.",
     description:
       "Once buyer confirms, receipt is locked as a receipt is uploaded to create immutable record.",
-    icon: FaCheckCircle,
+      iconSrc: "/tick-circle.svg",
   },
   {
     title: "Receipt is stored and accessible.",
     description:
       "Both parties can access the receipt securely, immutably from anywhere, at any time.",
-    icon: FaFileAlt,
+      iconSrc: "/receipt.svg",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section className="bg-gradient-to-br from-[#1a1a3d] to-[#1e1e5a] py-16 px-4">
-      <div className="max-w-6xl mx-auto text-center">
+    // <section className="bg-gradient-to-br from-[#1a1a3d] to-[#1e1e5a] py-16 px-4">
+      <div className="max-w-6xl border mx-auto text-center">
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
           How it Works
         </h2>
@@ -51,12 +45,12 @@ export default function HowItWorks() {
               key={i}
               title={card.title}
               description={card.description}
-              icon={card.icon}
+              iconSrc={card.iconSrc}
             />
           ))}
         </div>
       </div>
-    </section>
+    // </section>
   );
 }
 

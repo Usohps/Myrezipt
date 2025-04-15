@@ -69,7 +69,7 @@ function Navbar() {
               smooth={true}
               duration={500}
               offset={-100}
-              className="cursor-pointer hover:text-blue-300 transition"
+              className="cursor-pointer text-white hover:text-blue-300 transition"
               activeClass="text-blue-400 font-bold"
               spy={true}
               onClick={closeSidebar} // Auto-close on click
@@ -78,10 +78,10 @@ function Navbar() {
             </Link>
           ))}
           <hr className="border-gray-700" />
-          <button onClick={closeSidebar}>Sign in</button>
+          <button className="text-white" onClick={closeSidebar}>Sign in</button>
           <button
             onClick={closeSidebar}
-            className="bg-gradient-to-r from-[#776AFE] to-[#5045E6] p-2 rounded-3xl mt-2"
+            className="bg-gradient-to-r text-white from-[#776AFE] to-[#5045E6] p-2 rounded-3xl mt-2"
           >
             Get Started
           </button>

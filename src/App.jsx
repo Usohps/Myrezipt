@@ -40,6 +40,29 @@ function App() {
         id="how_it_works"
         className="min-h-screen bg-white flex flex-col justify-between"
       >
+          <div className="container flex flex-col md:flex-row items-start md:items-center justify-evenly gap-10 m-auto">
+            <div>
+              <img src="/receipt-text.svg" alt="" />
+              <div>
+              <h1>Easy to Use</h1>
+              <p>We provide you with a easy and seamless application for you to safe keep your receipts.</p>
+              </div>
+            </div>
+            <div>
+              <img src="frame.svg" alt="" />
+              <div>
+              <h1>Safe and Reliable</h1>
+              <p>Myrezipt provides you with a safe and trustworthy platform to keep your receipts securely.</p>
+              </div>
+            </div>
+            <div>
+              <img src="/profile-2user.svg" alt="" />
+              <div>
+              <h1>Multiple Users</h1>
+              <p>Myrezipt is available for both product sellers and buyers giving everyone an opportunity.</p>
+              </div>
+            </div>
+          </div>
         <div className="text-center">
           <h1 className="text-4xl"> Why Myrezipt?</h1>
           <p>
@@ -99,7 +122,7 @@ function App() {
 
       <section
         id="features"
-        className="h-screen bg-[#11112A] flex items-center justify-center"
+        className="min-h-screen bg-gradient-to-tr from-[#150B31] to-[#5045E6]  flex items-center justify-center"
       >
         <InteractiveCard/>
       </section>

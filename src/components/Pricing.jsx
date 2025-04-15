@@ -98,7 +98,7 @@ export default function PricingSection() {
         {pricingPlans.map((plan, index) => (
           <div
             key={index}
-            className="rounded-3xl p-8 backdrop-blur-md border border-[#261c50] transition-transform transform hover:scale-105"
+            className="rounded-3xl relative p-8 backdrop-blur-md border border-[#261c50] transition-transform transform hover:scale-105"
           >
             <h3 className="text-xl font-semibold mb-4">{plan.title}</h3>
             <div className="text-3xl font-bold mb-2">

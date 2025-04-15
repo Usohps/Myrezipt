@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
 
-const GlowCard = ({ title, description, icon: Icon }) => {
+const GlowCard = ({ title, description, iconSrc }) => {
   const cardRef = useRef(null);
   const [coords, setCoords] = useState({ x: 50, y: 50 });
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
@@ -61,12 +61,12 @@ const GlowCard = ({ title, description, icon: Icon }) => {
         transform: `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
       }}
     >
-      <div className="relative z-10 rounded-2xl bg-[#141427] p-6 h-full">
-        <div className="absolute bottom-4 right-4 opacity-70 group-hover:opacity-100 transition-opacity duration-300 text-purple-300 text-3xl">
-          <Icon />
+      <div className="relative z-10 rounded-2xl bg-gradient-to-tr from-[#150B31] to-[#5045E6] flex flex-col items-start justify-center p-6 min-h-[200px]">
+        <div className="absolute bottom-4 right-4 opacity-70 group-hover:opacity-100 transition-opacity duration-300 text-purple-300 z-[-30] text-3xl">
+          <img src={iconSrc} alt="" />
         </div>
-        <h3 className="text-white text-lg font-semibold mb-2">{title}</h3>
-        <p className="text-gray-400 text-sm">{description}</p>
+        <h3 className="text-white text-2xl font-semibold mb-2">{title}</h3>
+        <p className="text-gray-400 font-semibold text-sm w-[300px]">{description}</p>
       </div>
     </div>
   );
