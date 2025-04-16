@@ -25,7 +25,7 @@ function App() {
               anywhere. Hassle free & secure.
             </p>
             <div className=" flex items-center flex-col-reverse lg:flex-row md:justify-start gap-4">
-              <button className="outline-none bg-gradient-to-r  md:w-[300px]  from-[#776AFE] to-[#5045E6] p-2 rounded-xl">
+              <button className="outline-none bg-gradient-to-r  md:w-[300px]  from-[#776AFE] to-[#5045E6] p-2 rounded-xl text-white">
                 Try Myrezipt for free
               </button>
               <img src="/users.svg" className="w-32" alt="users face display" />
