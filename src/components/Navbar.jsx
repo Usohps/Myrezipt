@@ -11,7 +11,7 @@ function Navbar() {
 
   return (
     <>
-      <nav className="flex items-center justify-between md:px-6 p-4 bg-[#11112A] text-white fixed top-0 w-full z-50 ">
+      <nav className="lg:px-20 flex items-center justify-between md:px-6 p-4 bg-[#11112A] text-white fixed top-0 w-full z-50 ">
         {/* Logo */}
         <div>
           <img
