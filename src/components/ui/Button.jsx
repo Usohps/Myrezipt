@@ -1,9 +1,11 @@
-import React from 'react'
+import React from "react";
 
-function Button() {
+const Button = ({ label, onClick, type = "button", className = "" }) => {
   return (
-    <div>Button</div>
-  )
-}
+    <button type={type} onClick={onClick} className={className}>
+      {label}
+    </button>
+  );
+};
 
-export default Button
+export default Button;
