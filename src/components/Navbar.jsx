@@ -11,7 +11,7 @@ function Navbar() {
 
   return (
     <>
-      <nav className="flex items-center justify-between md:px-6 p-4 bg-[#11112A] text-white fixed top-0 w-full z-50">
+      <nav className="flex items-center justify-between md:px-6 p-4 bg-[#11112A] text-white fixed top-0 w-full z-50 ">
         {/* Logo */}
         <div>
           <img
@@ -78,7 +78,9 @@ function Navbar() {
             </Link>
           ))}
           <hr className="border-gray-700" />
-          <button className="text-white" onClick={closeSidebar}>Sign in</button>
+          <button className="text-white" onClick={closeSidebar}>
+            Sign in
+          </button>
           <button
             onClick={closeSidebar}
             className="bg-gradient-to-r text-white from-[#776AFE] to-[#5045E6] p-2 rounded-3xl mt-2"

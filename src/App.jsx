@@ -7,18 +7,18 @@ import InteractiveCard from "./components/Features";
 function App() {
   return (
     <>
-      <Navbar/>
+      <Navbar />
       <div
         id="home"
-        className=" md:p-0 flex flex-col items-center justify-center bg-herobg min-h-screen w-full bg-cover bg-center"
+        className=" md:p-0 lg:px-24 flex flex-col items-center justify-center bg-herobg min-h-screen w-full bg-cover bg-center"
       >
-        <div className="container mt-12 lg:mt-0  md:mt-32  relative flex flex-col-reverse md:flex-col lg:flex-row justify-between items-center">
-          <div className="w-full lg:w-[800px] text-center lg:text-left   space-y-6">
-            <div className=" border border-[#FFFFFF ] m-auto lg:m-0 rounded-lg w-[280px] text-[#FFFFFF] p-2">
+        <div className="container mt-12 lg:mt-0 lg:pt-16  md:mt-32   relative flex flex-col-reverse md:flex-col lg:flex-row justify-between items-center">
+          <div className=" w-full lg:w-[60%] text-center lg:text-left space-y-6">
+            <div className="border border-[#FFFFFF ] m-auto lg:m-0 rounded-lg w-[280px] text-[#FFFFFF] p-2">
               <p>#1 RECIEPT MANAGEMENT TOOL</p>
             </div>
-            <h1 className="text-[#FFFFFF] md:text-4xl lg:text-7xl text-4xl">
-              Never Lose a Receipt Again, Secure Your Proof of Purchase  Digitally!
+            <h1 className="text-[#FFFFFF] text-4xl lg:text-6xl font-medium">
+              Never Lose a Receipt Again, Secure Your Purchase Proof Digitally!
             </h1>
             <p className="text-[#FFFFFF] text-xl md:w-[500px]">
               Store, access, and retrieve your your proof of ownership anytime,
@@ -31,7 +31,7 @@ function App() {
               <img src="/users.svg" className="w-32" alt="users face display" />
             </div>
           </div>
-          <div className=" animate-pulse translate-x-1 transition-all ease-in-out">
+          <div className=" lg:w-[40%] flex justify-center lg:justify-end animate-pulse translate-x-1 transition-all ease-in-out">
             <img src="/hero_image.svg" alt="" />
           </div>
         </div>
@@ -40,29 +40,38 @@ function App() {
         id="how_it_works"
         className="min-h-screen bg-white flex flex-col justify-between"
       >
-          <div className="container flex flex-col md:flex-row items-start md:items-center justify-evenly gap-10 m-auto">
+        <div className="container flex flex-col md:flex-row items-start md:items-center justify-evenly gap-10 m-auto">
+          <div>
+            <img src="/receipt-text.svg" alt="" />
             <div>
-              <img src="/receipt-text.svg" alt="" />
-              <div>
               <h1>Easy to Use</h1>
-              <p>We provide you with a easy and seamless application for you to safe keep your receipts.</p>
-              </div>
-            </div>
-            <div>
-              <img src="frame.svg" alt="" />
-              <div>
-              <h1>Safe and Reliable</h1>
-              <p>Myrezipt provides you with a safe and trustworthy platform to keep your receipts securely.</p>
-              </div>
-            </div>
-            <div>
-              <img src="/profile-2user.svg" alt="" />
-              <div>
-              <h1>Multiple Users</h1>
-              <p>Myrezipt is available for both product sellers and buyers giving everyone an opportunity.</p>
-              </div>
+              <p>
+                We provide you with a easy and seamless application for you to
+                safe keep your receipts.
+              </p>
             </div>
           </div>
+          <div>
+            <img src="frame.svg" alt="" />
+            <div>
+              <h1>Safe and Reliable</h1>
+              <p>
+                Myrezipt provides you with a safe and trustworthy platform to
+                keep your receipts securely.
+              </p>
+            </div>
+          </div>
+          <div>
+            <img src="/profile-2user.svg" alt="" />
+            <div>
+              <h1>Multiple Users</h1>
+              <p>
+                Myrezipt is available for both product sellers and buyers giving
+                everyone an opportunity.
+              </p>
+            </div>
+          </div>
+        </div>
         <div className="text-center">
           <h1 className="text-4xl"> Why Myrezipt?</h1>
           <p>
@@ -116,15 +125,15 @@ function App() {
         id="pricing"
         className="min-h-screen relative bg-gradient-to-tr from-[#150B31] to-[#5045E6] flex items-center justify-center"
       >
-        <div className='absolute inset-0 bg-gradient-to-tr from-[#150B31] to-[#5045E6] min-w-full min-h-full'></div>  
-        <PricingSection/>
+        <div className="absolute inset-0 bg-gradient-to-tr from-[#150B31] to-[#5045E6] min-w-full min-h-full"></div>
+        <PricingSection />
       </section>
 
       <section
         id="features"
         className="min-h-screen bg-gradient-to-tr from-[#150B31] to-[#5045E6]  flex items-center justify-center"
       >
-        <InteractiveCard/>
+        <InteractiveCard />
       </section>
       {/* Footer Section */}
       <footer className="bg-[#11112A] border-t-2  border-t-gray-400 pt-6 text-white">
@@ -134,8 +143,9 @@ function App() {
               <img src="/mylogo.svg" alt="Company Logo" />
             </div>
             <p className="md:text-xl text-sm">
-              MyRezipt is a secure platform where sellers can upload proof of ownership for gadgets, and
-              buyers can access them anytime, no paper, no stress.
+              MyRezipt is a secure platform where sellers can upload proof of
+              ownership for gadgets, and buyers can access them anytime, no
+              paper, no stress.
             </p>
           </div>
           <div className=" lg:w-1/2 space-y-6 w-full flex flex-col md:flex-row justify-between">
@@ -161,12 +171,12 @@ function App() {
               <p>+234-------</p>
               <p>hello@myrezipt.com</p>
               <div>
-              <h2>Legal</h2>
-              <p>Privacy Policy</p>
-              <p>Terms and Conditions</p>
+                <h2>Legal</h2>
+                <p>Privacy Policy</p>
+                <p>Terms and Conditions</p>
+              </div>
             </div>
-            </div>
-           
+
             <div>
               <h2>Location</h2>
               <p>+234-------</p>
