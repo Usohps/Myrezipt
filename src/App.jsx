@@ -12,7 +12,7 @@ function App() {
         id="home"
         className=" md:p-0 lg:px-24 flex flex-col items-center justify-center bg-herobg min-h-screen w-full bg-cover bg-center pt-12 md:pt-0"
       >
-        <div className="container mt-12 lg:mt-0 lg:pt-16   relative flex flex-col md:flex-row justify-between items-center  p-4 md:p-0 gap-4 bg-blue-400 ">
+        <div className="container mt-12 lg:mt-0 lg:pt-16   relative flex flex-col md:flex-row justify-between items-center  p-4 md:p-0 gap-4  ">
           <div className=" w-full md:w-[60%] text-center md:text-left space-y-6">
             <div className="border border-[#FFFFFF ] m-auto md:m-0 rounded-lg w-[280px] text-[#FFFFFF] p-2">
               <p>#1 RECIEPT MANAGEMENT TOOL</p>
