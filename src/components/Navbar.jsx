@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-scroll";
+import { Link as RouterLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import navLinks from "../mockdata/navLinks";
 
@@ -11,15 +12,15 @@ function Navbar() {
 
   return (
     <>
-      <nav className="lg:px-20 flex items-center justify-between md:px-6 p-4 bg-[#11112A] text-white fixed top-0 w-full z-50 ">
+      <nav className="lg:px-20 flex items-center justify-between md:px-6 p-4 bg-[#11112A] text-white fixed top-0 w-full z-50">
         {/* Logo */}
-        <div>
+        <RouterLink to="/">
           <img
             src="/mylogo.svg"
             className="md:w-[180px] w-[150px]"
             alt="Company Logo"
           />
-        </div>
+        </RouterLink>
 
         {/* Desktop Nav */}
         <div className="w-1/2 hidden lg:flex items-center justify-center gap-6 text-xl">
@@ -41,10 +42,15 @@ function Navbar() {
 
         {/* Desktop Buttons */}
         <div className="hidden lg:flex items-center justify-center gap-8">
-          <button>Sign in</button>
-          <button className="outline-none bg-gradient-to-r md:w-[150px] from-[#776AFE] to-[#5045E6] p-2 rounded-3xl">
+          <RouterLink to="/login" className="hover:text-blue-300 transition">
+            Sign in
+          </RouterLink>
+          <RouterLink
+            to="/signup"
+            className="outline-none bg-gradient-to-r md:w-[150px] from-[#776AFE] to-[#5045E6] p-2 rounded-3xl hover:opacity-90 transition text-center"
+          >
             Get Started
-          </button>
+          </RouterLink>
         </div>
 
         {/* Mobile Menu Icon */}
@@ -72,21 +78,26 @@ function Navbar() {
               className="cursor-pointer text-white hover:text-blue-300 transition"
               activeClass="text-blue-400 font-bold"
               spy={true}
-              onClick={closeSidebar} // Auto-close on click
+              onClick={closeSidebar}
             >
               {name}
             </Link>
           ))}
           <hr className="border-gray-700" />
-          <button className="text-white" onClick={closeSidebar}>
-            Sign in
-          </button>
-          <button
+          <RouterLink
+            to="/login"
+            className="text-white hover:text-blue-300 transition"
             onClick={closeSidebar}
-            className="bg-gradient-to-r text-white from-[#776AFE] to-[#5045E6] p-2 rounded-3xl mt-2"
+          >
+            Sign in
+          </RouterLink>
+          <RouterLink
+            to="/signup"
+            className="bg-gradient-to-r text-white from-[#776AFE] to-[#5045E6] p-2 rounded-3xl mt-2 text-center hover:opacity-90 transition"
+            onClick={closeSidebar}
           >
             Get Started
-          </button>
+          </RouterLink>
         </div>
       </div>
 
