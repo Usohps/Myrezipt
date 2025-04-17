@@ -22,7 +22,7 @@ function Navbar() {
         </div>
 
         {/* Desktop Nav */}
-        <div className="w-1/2 hidden lg:flex items-center justify-center gap-12 text-xl">
+        <div className="w-1/2 hidden lg:flex items-center justify-center gap-6 text-xl">
           {navLinks.map(({ name, id }) => (
             <Link
               key={id}
