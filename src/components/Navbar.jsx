@@ -23,7 +23,7 @@ function Navbar() {
         </RouterLink>
 
         {/* Desktop Nav */}
-        <div className="w-1/2 hidden lg:flex items-center justify-center gap-6 text-xl">
+        <div className="w-1/2 hidden lg:flex items-center justify-center gap-6 ">
           {navLinks.map(({ name, id }) => (
             <Link
               key={id}

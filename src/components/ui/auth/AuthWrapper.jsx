@@ -4,26 +4,38 @@ import LoginForm from "./LoginForm";
 import SignupForm from "./SignUpForm";
 import ForgotPassword from "./ForgotPassword";
 
-const AuthWrapper = () => {
-  const [authType, setAuthType] = useState("login");
+// Accept the defaultType prop from the parent page
+const AuthWrapper = ({ defaultType = "login" }) => {
+  const [authType, setAuthType] = useState(defaultType); // Use defaultType here
 
   const authConfig = {
     login: {
-      title: "Welcome Back!",
-      subtitle: "Sign in to access your account",
+      title: "Welcome Back",
+      subtitle: "Enter your email and password to access your account",
+      header: "Papers Fade. MyRezipt doesn't",
+      description:
+        "Let go of the stress. Keep your receipts safe, digital, and always ready when life calls for proof.",
     },
     signup: {
-      title: "Create Account",
-      subtitle: "Get started with our platform",
+      title: "Create Your Account",
+      subtitle: "Join us to preserve your important documents",
+      header: "Papers Fade. MyRezipt doesn't",
+      description:
+        "Let go of the stress. Keep your receipts safe, digital, and always ready when life calls for proof.",
     },
     forgot: {
-      title: "Reset Password",
-      subtitle: "We'll send you a reset link",
+      title: "Reset Your Password",
+      subtitle: "We'll help you regain access to your account",
+      header: "Papers Fade. MyRezipt doesn't",
+      description:
+        "Let go of the stress. Keep your receipts safe, digital, and always ready when life calls for proof.",
     },
   };
 
   return (
     <AuthLayout
+      header={authConfig[authType].header}
+      description={authConfig[authType].description}
       title={authConfig[authType].title}
       subtitle={authConfig[authType].subtitle}
     >
