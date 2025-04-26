@@ -66,7 +66,9 @@ const GlowCard = ({ title, description, iconSrc }) => {
           <img src={iconSrc} alt="" />
         </div>
         <h3 className="text-white text-2xl font-semibold mb-2">{title}</h3>
-        <p className="text-gray-400 font-semibold text-sm w-[300px]">{description}</p>
+        <p className="text-gray-400 font-semibold text-sm w-[300px]">
+          {description}
+        </p>
       </div>
     </div>
   );
