@@ -53,16 +53,6 @@ const EmailVerification = ({
 
   return (
     <div className="space-y-6 text-center">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">
-          Papers Fade. MyRezipi doesn't
-        </h1>
-        <p className="mt-2 text-gray-600">
-          Let go of the stress. Keep your receipts safe, digital, and always
-          ready.
-        </p>
-      </div>
-
       <div className="pt-4">
         <h2 className="text-xl font-semibold text-gray-900">
           Email Verification
