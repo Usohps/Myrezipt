@@ -1,100 +1,3 @@
-// import { useSearchParams } from "react-router-dom";
-// import {
-//   AuthLayout,
-//   ForgotPassword,
-//   LoginForm,
-//   MultiRoleSignUpForm,
-// } from "../../components/auth";
-
-// const AuthPage = () => {
-//   const [searchParams] = useSearchParams();
-//   const type = searchParams.get("type") || "login";
-//   const step = searchParams.get("step") || "request";
-
-//   const authConfig = {
-//     login: {
-//       title: "Welcome Back",
-//       subtitle: "Enter your email and password to access your account",
-//       header: "Papers Fade. MyRezipt doesn't",
-//       description:
-//         "Let go of the stress. Keep your receipts safe, digital, and always ready.",
-//     },
-//     signup: {
-//       title: "Sign Up For Free",
-//       subtitle:
-//         "Join in 60 seconds. Manage, share, or receive receipts without the paperwork",
-//       header: "Papers Fade. MyRezipt doesn't",
-//       description:
-//         "Let go of the stress. Keep your receipts safe, digital, and always ready.",
-//     },
-//     forgot: {
-//       title:
-//         step === "verify"
-//           ? "Email Verification"
-//           : step === "reset"
-//           ? "Create New Password"
-//           : "Reset Your Password",
-//       subtitle:
-//         step === "verify"
-//           ? "We've sent a verification email"
-//           : step === "reset"
-//           ? "Enter your new password below"
-//           : "Enter your email to receive reset instructions",
-//       header: "Papers Fade. MyRezipt doesn't",
-//       description:
-//         "Let go of the stress. Keep your receipts safe, digital, and always ready.",
-//     },
-//   };
-
-//   const renderAuthComponent = () => {
-//     switch (type) {
-//       case "login":
-//         return (
-//           <LoginForm
-//             onSignup={() => (window.location.search = "?type=signup")}
-//             onForgot={() =>
-//               (window.location.search = "?type=forgot&step=request")
-//             }
-//           />
-//         );
-//       case "signup":
-//         return (
-//           <MultiRoleSignUpForm
-//             onLoginClick={() => (window.location.search = "?type=login")}
-//           />
-//         );
-//       case "forgot":
-//         return (
-//           <ForgotPassword
-//             step={step}
-//             onLoginClick={() => (window.location.search = "?type=login")}
-//             onRequestSubmit={() =>
-//               (window.location.search = "?type=forgot&step=verify")
-//             }
-//             onResetSubmit={() =>
-//               (window.location.search = "?type=forgot&step=complete")
-//             }
-//             onResetClick={() =>
-//               (window.location.search = "?type=forgot&step=reset")
-//             }
-//           />
-//         );
-//       default:
-//         return (
-//           <LoginForm
-//             onSignup={() => (window.location.search = "?type=signup")}
-//             onForgot={() =>
-//               (window.location.search = "?type=forgot&step=request")
-//             }
-//           />
-//         );
-//     }
-//   };
-
-//   return <AuthLayout {...authConfig[type]}>{renderAuthComponent()}</AuthLayout>;
-// };
-
-// export default AuthPage;
 import { useSearchParams, useNavigate } from "react-router-dom";
 import {
   AuthLayout,
@@ -170,6 +73,7 @@ const AuthPage = () => {
         return (
           <MultiRoleSignupForm
             onLoginClick={() => updateUrl({ type: "login" })}
+            onForgot={() => updateUrl({ type: "forgot", step: "request" })}
             onVerificationStart={(email) =>
               updateUrl({ type: "verify", email })
             }

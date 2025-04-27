@@ -2,7 +2,7 @@ import { useState } from "react";
 import SellerSignupForm from "./SellerSignUpForm";
 import BuyerSignupForm from "./BuyerSignUpForm";
 
-const MultiRoleSignupForm = ({ onLoginClick }) => {
+const MultiRoleSignupForm = ({ onLoginClick, onForgot }) => {
   const [activeTab, setActiveTab] = useState("seller");
 
   return (
@@ -34,9 +34,9 @@ const MultiRoleSignupForm = ({ onLoginClick }) => {
 
       <div className="pt-2">
         {activeTab === "seller" ? (
-          <SellerSignupForm onLoginClick={onLoginClick} />
+          <SellerSignupForm onLoginClick={onLoginClick} onForgot={onForgot} />
         ) : (
-          <BuyerSignupForm onLoginClick={onLoginClick} />
+          <BuyerSignupForm onLoginClick={onLoginClick} onForgot={onForgot} />
         )}
       </div>
     </div>

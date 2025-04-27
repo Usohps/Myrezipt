@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FaGoogle } from "react-icons/fa6";
 
-const BuyerSignupForm = ({ onLoginClick, onVerificationStart }) => {
+const BuyerSignupForm = ({ onLoginClick, onVerificationStart, onForgot }) => {
   const handleSignInClick = (e) => {
     e.preventDefault();
     onLoginClick(); // This should trigger the navigation to sign-in
@@ -23,6 +23,10 @@ const BuyerSignupForm = ({ onLoginClick, onVerificationStart }) => {
     }
   };
 
+  const handleForgotPassword = (e) => {
+    e.preventDefault();
+    onForgot(); // This will trigger navigation to forgot password page
+  };
   const validatePassword = (password) => {
     const errors = [];
     if (password.length < 8) errors.push("at least 8 characters");
@@ -109,6 +113,7 @@ const BuyerSignupForm = ({ onLoginClick, onVerificationStart }) => {
         </div>
         <button
           type="button"
+          onClick={onForgot}
           className="text-sm text-blue-600 hover:text-blue-500"
         >
           Forgot password?

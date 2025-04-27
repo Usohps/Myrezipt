@@ -2,7 +2,7 @@ import { useState } from "react";
 import EmailVerification from "./EmailVerification";
 import { FaGoogle } from "react-icons/fa6";
 
-const SellerSignupForm = ({ onLoginClick }) => {
+const SellerSignupForm = ({ onLoginClick, onForgot }) => {
   const handleSignInClick = (e) => {
     e.preventDefault();
     onLoginClick(); // This should trigger the navigation to sign-in
@@ -24,6 +24,11 @@ const SellerSignupForm = ({ onLoginClick }) => {
     if (name === "password") {
       validatePassword(value);
     }
+  };
+
+  const handleForgotPassword = (e) => {
+    e.preventDefault();
+    onForgot(); // This will trigger navigation to forgot password page
   };
 
   const validatePassword = (password) => {
@@ -144,6 +149,7 @@ const SellerSignupForm = ({ onLoginClick }) => {
         </div>
         <button
           type="button"
+          onClick={onForgot}
           className="text-sm text-blue-600 hover:text-blue-500"
         >
           Forgot password?
