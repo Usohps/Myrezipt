@@ -1,77 +1,52 @@
+// ForgotPasswordVerification.js
 import React from "react";
-import { FaArrowLeft } from "react-icons/fa";
 
 const ForgotPasswordVerification = ({
   email,
   onResendEmail,
   onBackClick,
   onLoginClick,
+  isLoading,
 }) => {
-  const maskedEmail = email
-    ? `${email.substring(0, 3)}******${email.substring(email.indexOf("@") - 2)}`
-    : "your email";
+  // Mask the email (e.g., vicr******ng@gmail.com)
+  const maskEmail = (email) => {
+    if (!email) return "";
+    const [username, domain] = email.split("@");
+    if (username.length <= 3) {
+      return `${username[0]}***@${domain}`;
+    }
+    return `${username.substring(0, 3)}******${username.slice(-2)}@${domain}`;
+  };
 
   return (
-    <div className="space-y-6">
-      <div className="text-center">
-        <h1 className="text-2xl font-bold text-gray-900">
-          Papers Fade. MyRezipt doesn't
-        </h1>
-        <p className="mt-2 text-gray-600">
-          Let go of the stress. Keep your receipts safe, digital, and always
-          ready when life calls for proof.
-        </p>
-      </div>
+    <div className="max-w-md mx-auto">
+      <h2 className="text-2xl font-bold mb-4">Email Verification</h2>
+      <p className="mb-6">
+        A confirmation email has been sent to{" "}
+        <span className="font-semibold">{maskEmail(email)}</span>, click on the
+        link to verify your email address.
+      </p>
 
-      <button
-        onClick={onBackClick}
-        className="flex items-center text-blue-600 hover:text-blue-500"
-      >
-        <FaArrowLeft className="mr-1" />
-        Back
-      </button>
-
-      <div className="pt-4 text-center">
-        <h2 className="text-xl font-semibold text-gray-900">
-          Email Verification
-        </h2>
-        <p className="mt-4 text-gray-600">
-          A confirmation email has been sent to{" "}
-          <span className="font-medium">{maskedEmail}</span>, click on the link
-          to verify your email address.
-        </p>
-      </div>
-
-      <div className="text-center">
+      <div className="mb-8">
         <button
           onClick={onResendEmail}
-          className="text-blue-600 hover:text-blue-500 font-medium"
+          className="text-blue-600 hover:underline font-medium"
+          disabled={isLoading}
         >
-          Resend Email
+          {isLoading ? "Sending..." : "Resend Email"}
         </button>
       </div>
 
-      <div className="text-center text-sm text-gray-600">
-        Remember your password?{" "}
+      <div className="flex justify-between text-sm">
+        <button onClick={onBackClick} className="text-blue-600 hover:underline">
+          Back
+        </button>
         <button
-          type="button"
           onClick={onLoginClick}
-          className="font-medium text-blue-600 hover:text-blue-500"
+          className="text-blue-600 hover:underline"
         >
-          Sign In
+          Back to Login
         </button>
-      </div>
-
-      <div className="pt-6 border-t border-gray-200 text-xs text-gray-500">
-        © 2025 — Copyright. All Rights reserved
-        <div className="flex justify-center space-x-4 mt-2">
-          <a href="#" className="hover:text-gray-700">
-            Privacy Policy
-          </a>
-          <a href="#" className="hover:text-gray-700">
-            Terms & Conditions
-          </a>
-        </div>
       </div>
     </div>
   );

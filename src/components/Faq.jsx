@@ -31,13 +31,17 @@ const FAQSection = () => {
   };
 
   return (
-    <section className="py-16 px-6 sm:px-10 bg-gradient-to-b from-[#0f0123] to-[#1d0538] text-white">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+    <section className="py-16 px-6 lg:px-24 sm:px-10 bg-gradient-to-b from-[#0f0123] to-[#1d0538] text-white">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-x-24 items-start">
         {/* Left Side */}
-        <div>
+        <div className="flex flex-col gap-y-20">
           <div>
-            <h3>Key Questions and Answers</h3>
-            <h1>Frequently Asked Questions.</h1>
+            <div className="border border-[#FFFFFF ] w-[215px] rounded-3xl text-[#FFFFFF] text-center p-2 mb-4">
+              <p>Key Questions and Answers</p>
+            </div>
+            <h1 className="text-4xl font-bold text-white mb-4 ">
+              Frequently Asked Questions.
+            </h1>
           </div>
           {/* Still have more questions? */}
           <div className="bg-[#1a0e37] rounded-xl p-8 shadow-lg border border-[#2d1a56]">

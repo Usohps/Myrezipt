@@ -1,117 +1,106 @@
+// ResetPasswordForm.js
 import React, { useState } from "react";
 
-const ResetPasswordForm = ({ onPasswordReset, onBackClick }) => {
-  const [password, setPassword] = useState("");
+const ResetPasswordForm = ({ onPasswordReset, onBackClick, isLoading }) => {
+  const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [passwordError, setPasswordError] = useState("");
+  const [showRequirements, setShowRequirements] = useState(false);
 
-  const validatePassword = (pwd) => {
-    const errors = [];
-    if (pwd.length < 8) errors.push("at least 8 characters");
-    if (!/[A-Z]/.test(pwd)) errors.push("one uppercase letter");
-    if (!/[a-z]/.test(pwd)) errors.push("one lowercase letter");
-    if (!/[0-9]/.test(pwd)) errors.push("one number");
-    if (!/[^A-Za-z0-9]/.test(pwd)) errors.push("one special character");
-
-    if (errors.length > 0) {
-      setPasswordError(`Password must contain: ${errors.join(", ")}`);
-      return false;
-    }
-    return true;
-  };
+  // Password validation
+  const hasUpperCase = /[A-Z]/.test(newPassword);
+  const hasMinLength = newPassword.length >= 6;
+  const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(newPassword);
+  const isValidPassword = hasUpperCase && hasMinLength && hasSpecialChar;
+  const passwordsMatch =
+    newPassword === confirmPassword && confirmPassword !== "";
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    if (!validatePassword(password)) return;
-
-    if (password !== confirmPassword) {
-      setPasswordError("Passwords don't match");
-      return;
+    if (isValidPassword && passwordsMatch) {
+      onPasswordReset(newPassword);
     }
-
-    onPasswordReset(password);
   };
 
   return (
-    <div className="space-y-6">
-      <div className="text-center">
-        <h1 className="text-2xl font-bold text-gray-900">
-          Papers Fade. MyRezipt doesn't
-        </h1>
-        <p className="mt-2 text-gray-600">
-          Let go of the stress. Keep your receipts safe, digital, and always
-          ready when life calls for proof.
-        </p>
-      </div>
-
-      <div className="pt-4 text-center">
-        <h2 className="text-xl font-semibold text-gray-900">
-          Enter New Password
-        </h2>
-        <p className="mt-2 text-gray-600">
-          Kindly enter your new password below.
-        </p>
-      </div>
+    <div className="max-w-md mx-auto">
+      <h2 className="text-2xl font-bold mb-4">Enter New Password</h2>
+      <p className="mb-6">Kindly enter your new password below.</p>
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="space-y-1">
-          <label className="block text-sm font-medium text-gray-700">
+        <div>
+          <label htmlFor="newPassword" className="block font-medium mb-2">
             Password
           </label>
           <input
             type="password"
-            value={password}
-            onChange={(e) => {
-              setPassword(e.target.value);
-              validatePassword(e.target.value);
-            }}
+            id="newPassword"
+            className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             placeholder="Enter your new password"
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-            required
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            onFocus={() => setShowRequirements(true)}
+            onBlur={() => setShowRequirements(false)}
           />
-          <p className="text-xs mt-1 text-gray-500">
-            Password must contain UpperCase, 6 Alphabets, and a Special
-            Character
-          </p>
+          {showRequirements && (
+            <div className="mt-2 text-sm text-gray-600">
+              <p>Password must contain:</p>
+              <ul className="list-disc pl-5">
+                <li
+                  className={hasUpperCase ? "text-green-500" : "text-gray-500"}
+                >
+                  At least one uppercase letter
+                </li>
+                <li
+                  className={hasMinLength ? "text-green-500" : "text-gray-500"}
+                >
+                  Minimum 6 characters
+                </li>
+                <li
+                  className={
+                    hasSpecialChar ? "text-green-500" : "text-gray-500"
+                  }
+                >
+                  At least one special character
+                </li>
+              </ul>
+            </div>
+          )}
         </div>
 
-        <div className="space-y-1">
-          <label className="block text-sm font-medium text-gray-700">
+        <div>
+          <label htmlFor="confirmPassword" className="block font-medium mb-2">
             Confirm Password
           </label>
           <input
             type="password"
+            id="confirmPassword"
+            className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Confirm password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            placeholder="Confirm password"
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-            required
           />
+          {confirmPassword && !passwordsMatch && (
+            <p className="mt-1 text-sm text-red-500">Passwords do not match</p>
+          )}
         </div>
-
-        {passwordError && (
-          <p className="text-xs mt-1 text-red-500">{passwordError}</p>
-        )}
 
         <button
           type="submit"
-          className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+          className={`w-full py-2 px-4 rounded-md text-white transition-colors ${
+            isValidPassword && passwordsMatch
+              ? "bg-blue-600 hover:bg-blue-700"
+              : "bg-gray-400 cursor-not-allowed"
+          }`}
+          disabled={!isValidPassword || !passwordsMatch || isLoading}
         >
-          Reset Password
+          {isLoading ? "Resetting..." : "Reset Password"}
         </button>
       </form>
 
-      <div className="pt-6 border-t border-gray-200 text-xs text-gray-500">
-        © 2025 — Copyright. All Rights reserved
-        <div className="flex justify-center space-x-4 mt-2">
-          <a href="#" className="hover:text-gray-700">
-            Privacy Policy
-          </a>
-          <a href="#" className="hover:text-gray-700">
-            Terms & Conditions
-          </a>
-        </div>
+      <div className="mt-4 text-center">
+        <button onClick={onBackClick} className="text-blue-600 hover:underline">
+          Back
+        </button>
       </div>
     </div>
   );
