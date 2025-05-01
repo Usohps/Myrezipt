@@ -1,3 +1,5 @@
+import Button from "./ui/Button";
+
 export default function WhyRezipt() {
   return (
     <section id="why_rezipts" className="bg-white py-16 ">
@@ -60,9 +62,10 @@ export default function WhyRezipt() {
         {/* Left: Image + Seller CTA */}
         <div className="flex flex-col items-center lg:w-1/2 w-full justify-center lg:justify-start ">
           <img src="/whyreziptImg.svg" alt="Why Myrezipt Image" className="" />
-          <button className="bg-gradient-to-r from-[#776AFE] to-[#5045E6] px-6 py-3 rounded-full text-white font-semibold">
-            Get started as Seller
-          </button>
+          <Button
+            label=" Get started as Seller"
+            className="outline-none bg-gradient-to-r  md:w-[300px]  from-[#776AFE] to-[#5045E6] px-6 py-3 rounded-xl text-white hover:opacity-90 transition duration-200"
+          />
         </div>
 
         {/* Right: Features list + Buyer CTA */}
@@ -84,10 +87,11 @@ export default function WhyRezipt() {
               </div>
             ))}
           </div>
-          <div className="flex justify-center ">
-            <button className="bg-gradient-to-r from-[#776AFE] to-[#5045E6] px-6 py-3 rounded-full text-white font-semibold w-fit">
-              Try Myrezipt for free
-            </button>
+          <div className="flex justify-center md:justify-start ">
+            <Button
+              label=" Get started as Buyer"
+              className="outline-none bg-gradient-to-r  md:w-[300px]  from-[#776AFE] to-[#5045E6] px-6 py-3 rounded-xl text-white hover:opacity-90 transition duration-200"
+            />
           </div>
         </div>
       </div>

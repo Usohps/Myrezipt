@@ -22,7 +22,6 @@ export default function Hero() {
               label="Try Myrezipt for free"
               className="outline-none bg-gradient-to-r  md:w-[300px]  from-[#776AFE] to-[#5045E6] p-2 rounded-xl text-white hover:opacity-90 transition duration-200"
             />
-
             <img src="/users.svg" className="w-32" alt="users face display" />
           </div>
         </div>

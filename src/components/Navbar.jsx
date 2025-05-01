@@ -1,14 +1,20 @@
 import React, { useState } from "react";
 import { Link } from "react-scroll";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import navLinks from "../mockdata/navLinks";
 
 function Navbar() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const navigate = useNavigate();
 
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
   const closeSidebar = () => setSidebarOpen(false);
+
+  const navigateToAuth = (type) => {
+    navigate(`/auth?type=${type}`);
+    closeSidebar();
+  };
 
   return (
     <>
@@ -23,7 +29,7 @@ function Navbar() {
         </RouterLink>
 
         {/* Desktop Nav */}
-        <div className="w-1/2 hidden lg:flex items-center justify-center gap-6 ">
+        <div className="w-1/2 hidden lg:flex items-center justify-center gap-6">
           {navLinks.map(({ name, id }) => (
             <Link
               key={id}
@@ -42,15 +48,18 @@ function Navbar() {
 
         {/* Desktop Buttons */}
         <div className="hidden lg:flex items-center justify-center gap-8">
-          <RouterLink to="/login" className="hover:text-blue-300 transition">
+          <button
+            onClick={() => navigateToAuth("login")}
+            className="hover:text-blue-300 transition"
+          >
             Sign in
-          </RouterLink>
-          <RouterLink
-            to="/signup"
+          </button>
+          <button
+            onClick={() => navigateToAuth("signup")}
             className="outline-none bg-gradient-to-r md:w-[150px] from-[#776AFE] to-[#5045E6] p-2 rounded-3xl hover:opacity-90 transition text-center"
           >
             Get Started
-          </RouterLink>
+          </button>
         </div>
 
         {/* Mobile Menu Icon */}
@@ -84,20 +93,18 @@ function Navbar() {
             </Link>
           ))}
           <hr className="border-gray-700" />
-          <RouterLink
-            to="/login"
-            className="text-white hover:text-blue-300 transition"
-            onClick={closeSidebar}
+          <button
+            onClick={() => navigateToAuth("login")}
+            className="text-white hover:text-blue-300 transition text-left"
           >
             Sign in
-          </RouterLink>
-          <RouterLink
-            to="/signup"
+          </button>
+          <button
+            onClick={() => navigateToAuth("signup")}
             className="bg-gradient-to-r text-white from-[#776AFE] to-[#5045E6] p-2 rounded-3xl mt-2 text-center hover:opacity-90 transition"
-            onClick={closeSidebar}
           >
             Get Started
-          </RouterLink>
+          </button>
         </div>
       </div>
 

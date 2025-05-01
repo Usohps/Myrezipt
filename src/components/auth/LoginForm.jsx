@@ -1,6 +1,13 @@
-const LoginForm = ({ onSignupClick, onForgotClick }) => {
+import { FaGoogle } from "react-icons/fa6";
+
+const LoginForm = ({ onSignup, onForgot }) => {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Handle login logic here
+  };
+
   return (
-    <div className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-6">
       <div className="space-y-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -10,6 +17,7 @@ const LoginForm = ({ onSignupClick, onForgotClick }) => {
             type="email"
             placeholder="Enter your email address"
             className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            required
           />
         </div>
 
@@ -21,6 +29,7 @@ const LoginForm = ({ onSignupClick, onForgotClick }) => {
             type="password"
             placeholder="Enter your password"
             className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            required
           />
           <div className="flex items-center justify-between mt-2">
             <div className="flex items-center">
@@ -38,7 +47,8 @@ const LoginForm = ({ onSignupClick, onForgotClick }) => {
               </label>
             </div>
             <button
-              onClick={onForgotClick}
+              type="button"
+              onClick={onForgot}
               className="text-sm text-blue-600 hover:text-blue-500"
             >
               Forgot password?
@@ -59,7 +69,8 @@ const LoginForm = ({ onSignupClick, onForgotClick }) => {
       <div className="text-center text-sm text-gray-600">
         Don't have an account?{" "}
         <button
-          onClick={onSignupClick}
+          type="button"
+          onClick={onSignup}
           className="font-medium text-blue-600 hover:text-blue-500"
         >
           Sign Up
@@ -78,13 +89,13 @@ const LoginForm = ({ onSignupClick, onForgotClick }) => {
       <div className="mt-6">
         <button
           type="button"
-          className="w-full flex justify-center py-2 px-4 border border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+          className="w-full flex justify-center items-center py-2 px-4 border border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
         >
-          <img className="h-5 w-5 mr-2" src="/google-icon.svg" alt="Google" />
-          Login With Google
+          <FaGoogle className="mr-2" />
+          Sign in with Google
         </button>
       </div>
-    </div>
+    </form>
   );
 };
 
