@@ -1,5 +1,5 @@
 import { Link } from "react-scroll";
-import navLinks from "../mockdata/navLinks";
+import navLinks from "../../mockdata/navLinks";
 
 export default function Footer() {
   return (

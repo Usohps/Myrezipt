@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-scroll";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import navLinks from "../mockdata/navLinks";
+import navLinks from "../../mockdata/navLinks";
 
 function Navbar() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
