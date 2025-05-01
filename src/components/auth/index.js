@@ -6,3 +6,4 @@ export { default as AuthLayout } from "./AuthLayout";
 export { default as EmailVerification } from "./EmailVerification";
 export { default as SellerSignUpForm } from "./SellerSignUpForm";
 export { default as BuyerSignUpForm } from "./BuyerSignUpForm";
+export { default as ForgotPasswordFlow } from "./ForgotPasswordFlow";

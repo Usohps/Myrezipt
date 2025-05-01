@@ -30,7 +30,7 @@ const cardData = [
 export default function HowItWorks() {
   return (
     // <section className="bg-gradient-to-br from-[#1a1a3d] to-[#1e1e5a] py-16 px-4">
-    <div className="max-w-6xl  mx-auto text-center bg-gradient-to-br from-[#1a1a3d] to-[#1e1e5a] ">
+    <div className="w-full h-[80%] lg:mx-24 text-center bg-gradient-to-br from-[#1a1a3d] to-[#1e1e5a] lg:py-4 lg:px-16">
       <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
         How it Works
       </h2>

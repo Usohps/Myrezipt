@@ -6,7 +6,6 @@ const navLinks = [
   { name: "How it Works", id: "how_it_works" },
   { name: "Pricing", id: "pricing" },
   { name: "Features", id: "features" },
-  { name: "Contact Us", id: "contact" },
 ];
 
 export default navLinks;

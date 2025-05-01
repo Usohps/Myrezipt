@@ -55,13 +55,13 @@ const GlowCard = ({ title, description, iconSrc }) => {
   return (
     <div
       ref={cardRef}
-      className="group relative rounded-2xl p-[2px] transition-transform duration-300"
+      className="group relative rounded-2xl p-[2px] transition-transform duration-300 w-[480px] mx-auto lg:ml-auto"
       style={{
         background: `radial-gradient(circle at ${coords.x}% ${coords.y}%, rgba(56, 183, 255, 0.27), transparent 70%)`,
         transform: `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
       }}
     >
-      <div className="relative z-10 rounded-2xl bg-[#145FA9] flex flex-col items-start justify-center p-6 min-h-[200px]">
+      <div className="relative z-10 rounded-2xl bg-gradient-to-tr from-[#150B31] to-[#5045E6] flex flex-col items-start justify-center p-6 min-h-[200px] w-[480px]">
         <div className="absolute bottom-4 right-4 opacity-70 group-hover:opacity-100 transition-opacity duration-300 text-purple-300 z-[-30] text-3xl">
           <img src={iconSrc} alt="" />
         </div>
