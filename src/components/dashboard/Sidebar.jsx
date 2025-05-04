@@ -16,15 +16,17 @@ const Sidebar = ({ role, kycStatus }) => {
 
   if (role === "seller") {
     links.push(
-      { name: "Create Receipt", path: "/dashboard/create-receipt", icon: <FaFileAlt /> },
-      { name: "View all Receipts", path: "/dashboard/view-receipts", icon: <FaFileAlt /> },
-      { name: "Manage Receipts", path: "/dashboard/manage-receipts", icon: <FaFileAlt /> }
+      { name: "Create Receipt", path: "/create-receipt", icon: <FaFileAlt /> },
+      { name: "View all Receipts", path: "/view-receipts", icon: <FaFileAlt /> },
+      { name: "Manage Receipts", path: "/manage-receipts", icon: <FaFileAlt /> },
+      { name: "Invite Buyer", path: "/invite-buyer", icon: <FaUserPlus /> },
+      { name: "Buyer List", path: "/buyer-list", icon: <FaUsers /> },
+      { name: "Upload Buyer Activity", path: "/buyer-activity", icon: <FaUsers /> }
     );
   } else if (role === "buyer") {
     links.push(
-      { name: "Invite Buyer", path: "/dashboard/invite-buyer", icon: <FaUserPlus /> },
-      { name: "Buyer List", path: "/dashboard/buyer-list", icon: <FaUsers /> },
-      { name: "Upload Buyer Activity", path: "/dashboard/buyer-activity", icon: <FaUsers /> }
+      { name: "View all Receipts", path: "/view-receipts", icon: <FaFileAlt /> },
+      { name: "Manage Receipts", path: "/manage-receipts", icon: <FaFileAlt /> },
     );
   }
 

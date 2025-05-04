@@ -10,7 +10,13 @@ import Faq from "./components/homepage/Faq";
 import Footer from "./components/homepage/Footer";
 import AuthPage from "./pages/auth/AuthPage";
 import Layout from "./pages/dashboard/layout.jsx";
-import KYCpage from "./pages/dashboard/Kyc";
+import KYCpage from "./pages/dashboard/kyc/Kyc.jsx";
+import Dashboard from "./pages/dashboard/index.jsx";
+import CreateReciept from "./pages/dashboard/createReciept/index.jsx";
+import ViewReciept from "./pages/dashboard/viewReciept/index.jsx";
+import ManageReciept from "./pages/dashboard/manageReciept/index.jsx";
+import InviteBuyer from "./pages/dashboard/inviteBuyer/index.jsx";
+import BuyerList from "./pages/dashboard/buyerList/index.jsx";
 
 // Dummy component
 const DummyPage = ({ title }) => <div className="text-xl">{title}</div>;
@@ -44,25 +50,26 @@ function App() {
         <Route path="/signup" element={<AuthPage />} />
         <Route path="/forgot-password" element={<AuthPage />} />
 
-        <Route path="/dashboard" element={<Layout role={userRole} kycStatus={kycStatus} />}>
+        <Route  element={<Layout role={userRole} kycStatus={kycStatus} />}>
           <Route
             index
             element={
               userRole === "seller" && kycStatus !== "verified" ? (
                 <KYCpage />
               ) : (
-                <DummyPage title="Dashboard Home" />
+                <Dashboard/>
               )
             }
           />
           {userRole === "seller" && kycStatus !== "verified" && (
-            <Route path="kyc" element={<KYCpage />} />
+            <Route path="/dashboard/kyc" element={<KYCpage />} />
           )}
-          <Route path="create-receipt" element={<DummyPage title="Create Receipt" />} />
-          <Route path="view-receipts" element={<DummyPage title="View All Receipts" />} />
-          <Route path="manage-receipts" element={<DummyPage title="Manage Receipts" />} />
-          <Route path="invite-buyer" element={<DummyPage title="Invite Buyer" />} />
-          <Route path="buyer-list" element={<DummyPage title="Buyer List" />} />
+          <Route path="dashboard" element={<Dashboard/>} />
+          <Route path="create-receipt" element={<CreateReciept/>} />
+          <Route path="view-receipts" element={<ViewReciept/>} />
+          <Route path="manage-receipts" element={<ManageReciept />} />
+          <Route path="invite-buyer" element={<InviteBuyer />} />
+          <Route path="buyer-list" element={<BuyerList />} />
           <Route path="buyer-activity" element={<DummyPage title="Upload Buyer Activity" />} />
           <Route path="profile" element={<DummyPage title="Profile" />} />
           <Route path="change-password" element={<DummyPage title="Change Password" />} />
