@@ -16,25 +16,25 @@ const Sidebar = ({ role, kycStatus }) => {
 
   if (role === "seller") {
     links.push(
-      { name: "Create Receipt", path: "/create-receipt", icon: <FaFileAlt /> },
-      { name: "View all Receipts", path: "/view-receipts", icon: <FaFileAlt /> },
-      { name: "Manage Receipts", path: "/manage-receipts", icon: <FaFileAlt /> },
-      { name: "Invite Buyer", path: "/invite-buyer", icon: <FaUserPlus /> },
-      { name: "Buyer List", path: "/buyer-list", icon: <FaUsers /> },
-      { name: "Upload Buyer Activity", path: "/buyer-activity", icon: <FaUsers /> }
+      { name: "Create Receipt", path: "create-receipt", icon: <FaFileAlt /> },
+      { name: "View all Receipts", path: "view-receipts", icon: <FaFileAlt /> },
+      { name: "Manage Receipts", path: "manage-receipts", icon: <FaFileAlt /> },
+      { name: "Invite Buyer", path: "invite-buyer", icon: <FaUserPlus /> },
+      { name: "Buyer List", path: "buyer-list", icon: <FaUsers /> },
+      { name: "Upload Buyer Activity", path: "buyer-activity", icon: <FaUsers /> }
     );
   } else if (role === "buyer") {
     links.push(
-      { name: "View all Receipts", path: "/view-receipts", icon: <FaFileAlt /> },
-      { name: "Manage Receipts", path: "/manage-receipts", icon: <FaFileAlt /> },
+      { name: "View all Receipts", path: "view-receipts", icon: <FaFileAlt /> },
+      { name: "Manage Receipts", path: "manage-receipts", icon: <FaFileAlt /> },
     );
   }
 
   links.push(
-    { name: "Profile", path: "/dashboard/profile", icon: <FaLock /> },
-    { name: "Change Password", path: "/dashboard/change-password", icon: <FaLock /> },
-    { name: "Subscription Plan", path: "/dashboard/subscription", icon: <FaLock /> },
-    { name: "Security", path: "/dashboard/security", icon: <FaLock /> }
+    { name: "Profile", path: "profile", icon: <FaLock /> },
+    { name: "Change Password", path: "change-password", icon: <FaLock /> },
+    { name: "Subscription Plan", path: "subscription", icon: <FaLock /> },
+    { name: "Security", path: "security", icon: <FaLock /> }
   );
 
   return (
