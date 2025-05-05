@@ -4,7 +4,7 @@ export default function CallToAction() {
   return (
     <section className="relative py-24 px-4 text-center bg-white overflow-hidden">
       {/* Subtle Grid Background */}
-      <div className="absolute inset-0 pointer-events-none bg-[url('/grid-bg.svg')] opacity-10 bg-center bg-contain"></div>
+      {/* <div className="absolute inset-0 pointer-events-none bg-[url('/grid-bg.svg')] opacity-10 bg-center bg-contain"></div> */}
 
       <div className="relative z-10 max-w-3xl mx-auto">
         <h2 className="text-4xl md:text-5xl font-semibold text-[#1A1A1A] leading-tight mb-6">

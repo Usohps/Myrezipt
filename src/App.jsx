@@ -44,29 +44,33 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Landing Page */}
         <Route path="/" element={<LandingPage />} />
+
+        {/* Auth Routes */}
         <Route path="/auth" element={<AuthPage />} />
         <Route path="/login" element={<AuthPage />} />
         <Route path="/signup" element={<AuthPage />} />
         <Route path="/forgot-password" element={<AuthPage />} />
 
-        <Route  element={<Layout role={userRole} kycStatus={kycStatus} />}>
+        {/* Dashboard Routes */}
+        <Route path="/dashboard" element={<Layout role={userRole} kycStatus={kycStatus} />}>
+          {/* /dashboard */}
           <Route
             index
             element={
               userRole === "seller" && kycStatus !== "verified" ? (
                 <KYCpage />
               ) : (
-                <Dashboard/>
+                <Dashboard />
               )
             }
           />
           {userRole === "seller" && kycStatus !== "verified" && (
-            <Route path="/dashboard/kyc" element={<KYCpage />} />
+            <Route path="kyc" element={<KYCpage />} />
           )}
-          <Route path="dashboard" element={<Dashboard/>} />
-          <Route path="create-receipt" element={<CreateReciept/>} />
-          <Route path="view-receipts" element={<ViewReciept/>} />
+          <Route path="create-receipt" element={<CreateReciept />} />
+          <Route path="view-receipts" element={<ViewReciept />} />
           <Route path="manage-receipts" element={<ManageReciept />} />
           <Route path="invite-buyer" element={<InviteBuyer />} />
           <Route path="buyer-list" element={<BuyerList />} />
