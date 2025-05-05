@@ -1,7 +1,7 @@
 import { useState } from "react";
 import AuthLayout from "./AuthLayout";
 import LoginForm from "./LoginForm";
-import MultiRoleSignupForm from "./MultiRoleSignupForm";
+import MultiRoleSignupForm from "../auth/MultiRoleSignUpForm";
 import EmailVerification from "./EmailVerification";
 import ForgotPasswordFlow from "./ForgotPasswordFlow";
 
