@@ -20,7 +20,7 @@ const ForgotPasswordVerification = ({
 
   return (
     <div className="max-w-md mx-auto">
-      <h2 className="text-2xl font-bold mb-4">Email Verification</h2>
+      {/* <h2 className="text-2xl font-bold mb-4">Email Verification</h2>
       <p className="mb-6">
         A confirmation email has been sent to{" "}
         <span className="font-semibold">{maskEmail(email)}</span>, click on the
@@ -35,19 +35,7 @@ const ForgotPasswordVerification = ({
         >
           {isLoading ? "Sending..." : "Resend Email"}
         </button>
-      </div>
-
-      <div className="flex justify-between text-sm">
-        <button onClick={onBackClick} className="text-blue-600 hover:underline">
-          Back
-        </button>
-        <button
-          onClick={onLoginClick}
-          className="text-blue-600 hover:underline"
-        >
-          Back to Login
-        </button>
-      </div>
+      </div> */}
     </div>
   );
 };

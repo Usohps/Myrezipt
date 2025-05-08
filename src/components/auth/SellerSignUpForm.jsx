@@ -147,13 +147,6 @@ const SellerSignupForm = ({ onLoginClick, onForgot }) => {
             Remember me
           </label>
         </div>
-        <button
-          type="button"
-          onClick={onForgot}
-          className="text-sm text-blue-600 hover:text-blue-500"
-        >
-          Forgot password?
-        </button>
       </div>
 
       <button
