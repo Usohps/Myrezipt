@@ -54,7 +54,10 @@ function App() {
         <Route path="/forgot-password" element={<AuthPage />} />
 
         {/* Dashboard Routes */}
-        <Route path="/dashboard" element={<Layout role={userRole} kycStatus={kycStatus} />}>
+        <Route
+          path="/dashboard"
+          element={<Layout role={userRole} kycStatus={kycStatus} />}
+        >
           {/* /dashboard */}
           <Route
             index
@@ -74,11 +77,23 @@ function App() {
           <Route path="manage-receipts" element={<ManageReciept />} />
           <Route path="invite-buyer" element={<InviteBuyer />} />
           <Route path="buyer-list" element={<BuyerList />} />
-          <Route path="buyer-activity" element={<DummyPage title="Upload Buyer Activity" />} />
+          <Route
+            path="buyer-activity"
+            element={<DummyPage title="Upload Buyer Activity" />}
+          />
           <Route path="profile" element={<DummyPage title="Profile" />} />
-          <Route path="change-password" element={<DummyPage title="Change Password" />} />
-          <Route path="subscription" element={<DummyPage title="Subscription Plan" />} />
-          <Route path="security" element={<DummyPage title="Security Settings" />} />
+          <Route
+            path="change-password"
+            element={<DummyPage title="Change Password" />}
+          />
+          <Route
+            path="subscription"
+            element={<DummyPage title="Subscription Plan" />}
+          />
+          <Route
+            path="security"
+            element={<DummyPage title="Security Settings" />}
+          />
         </Route>
       </Routes>
     </BrowserRouter>
