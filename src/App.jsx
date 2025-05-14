@@ -17,6 +17,7 @@ import ViewReciept from "./pages/dashboard/viewReciept/index.jsx";
 import ManageReciept from "./pages/dashboard/manageReciept/index.jsx";
 import InviteBuyer from "./pages/dashboard/inviteBuyer/index.jsx";
 import BuyerList from "./pages/dashboard/buyerList/index.jsx";
+import KYCForm from "./pages/dashboard/kyc/steps/KycForm.jsx";
 
 // Dummy component
 const DummyPage = ({ title }) => <div className="text-xl">{title}</div>;
@@ -58,20 +59,13 @@ function App() {
           path="/dashboard"
           element={<Layout role={userRole} kycStatus={kycStatus} />}
         >
-          {/* /dashboard */}
-          <Route
-            index
-            element={
-              userRole === "seller" && kycStatus !== "verified" ? (
-                <KYCpage />
-              ) : (
-                <Dashboard />
-              )
-            }
-          />
-          {userRole === "seller" && kycStatus !== "verified" && (
-            <Route path="kyc" element={<KYCpage />} />
-          )}
+          {/* Home (Dashboard) */}
+          <Route index element={<Dashboard />} />
+
+          {/* KYC Route */}
+          <Route path="kyc" element={<KYCpage />} />
+            <Route path="basic" element={<KYCForm/>} />
+          {/* Other Dashboard Pages */}
           <Route path="create-receipt" element={<CreateReciept />} />
           <Route path="view-receipts" element={<ViewReciept />} />
           <Route path="manage-receipts" element={<ManageReciept />} />

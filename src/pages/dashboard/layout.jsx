@@ -7,7 +7,7 @@ const Layout = ({ role, kycStatus }) => {
     <div className="flex min-h-screen">
       <Sidebar role={role} kycStatus={kycStatus} />
       <div className="flex-1">
-        <Navbar />
+        <Navbar role={role} kycStatus={kycStatus} />
         <main className="p-4">
           <Outlet />
         </main>
