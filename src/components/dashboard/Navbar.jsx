@@ -11,17 +11,17 @@ const Navbar = ({ role, kycStatus }) => {
   const progress = completed ? totalSteps : Math.min(step, totalSteps);
 
   // Determine route to navigate user to the appropriate KYC step
-  const kycRoute = completed || step === 0 ? '/dashboard/kyc' : `/dashboard/kyc/step/${step}`;
+  // const kycRoute = completed || step === 0 ? '/dashboard/kyc' : `/dashboard/kyc/step/${step}`;
 
   return (
     <>
-      {role === "seller" && kycStatus !== "verified" ? (
+      {role === "seller" && kycStatus === "verified" ? (
         <div>
           <div className="mb-4 p-4 bg-yellow-100 border border-yellow-300 rounded text-yellow-800">
             <span className="text-red-500">⚠</span> KYC verification pending ({progress}/{totalSteps})
-            <Link to={kycRoute} className="ml-1 underline">
+            {/* <Link to={kycRoute} className="ml-1 underline">
               here
-            </Link>
+            </Link> */}
             .
           </div>
           <div className="w-full flex justify-between items-center p-4 text-black">
@@ -41,9 +41,9 @@ const Navbar = ({ role, kycStatus }) => {
         <div>
           <div className="mb-4 p-4 bg-green-100 border border-green-300 rounded text-green-800">
             KYC Verification Successful
-            <Link to="/dashboard/kyc" className="ml-1 underline">
+            {/* <Link to="/dashboard/kyc" className="ml-1 underline">
               here
-            </Link>
+            </Link> */}
             .
           </div>
           <div className="w-full flex justify-between items-center p-4 text-black">

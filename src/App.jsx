@@ -40,7 +40,7 @@ function LandingPage() {
 
 function App() {
   const userRole = "seller"; // could be 'buyer'
-  const kycStatus = "pending"; // 'verified', 'unverified', etc.
+  const kycStatus = "verifed"; // 'verified', 'unverified', etc.
 
   return (
     <BrowserRouter>
