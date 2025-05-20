@@ -26,7 +26,7 @@ const SignupSeller = () => {
   return (
     <AuthLayout>
       <AuthForm
-        title="Create your seller account"
+        title="Sign Up For Free"
         toggles={[
           {
             text: "I am a Seller",
