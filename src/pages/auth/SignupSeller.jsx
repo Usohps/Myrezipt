@@ -20,7 +20,7 @@ const SignupSeller = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log("Seller signup data:", formData);
-    navigate("/auth/email-verification", { state: { email: formData.email } });
+    navigate("/login");
   };
 
   return (
