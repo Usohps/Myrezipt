@@ -8,7 +8,6 @@ import Pricing from "./components/homepage/Pricing";
 import CallToAction from "./components/homepage/CallToAction";
 import Faq from "./components/homepage/Faq";
 import Footer from "./components/homepage/Footer";
-import AuthPage from "./pages/auth/AuthPage";
 import Layout from "./pages/dashboard/layout.jsx";
 import KYCpage from "./pages/dashboard/kyc/Kyc.jsx";
 import Dashboard from "./pages/dashboard/index.jsx";
@@ -18,6 +17,13 @@ import ManageReciept from "./pages/dashboard/manageReciept/index.jsx";
 import InviteBuyer from "./pages/dashboard/inviteBuyer/index.jsx";
 import BuyerList from "./pages/dashboard/buyerList/index.jsx";
 import KYCForm from "./pages/dashboard/kyc/steps/KycForm.jsx";
+import Login from "./pages/auth/Login.jsx";
+import SignupUser from "./pages/auth/SignupUser.jsx";
+import SignupSeller from "./pages/auth/SignupSeller.jsx";
+import ForgotPassword from "./pages/auth/ForgotPassword.jsx";
+import EmailVerification from "./pages/auth/EmailVerification.jsx";
+import EmailConfirmation from "./pages/auth/EmailConfirmation.jsx";
+import ResetPassword from "./pages/auth/ResetPassword.jsx";
 
 // Dummy component
 const DummyPage = ({ title }) => <div className="text-xl">{title}</div>;
@@ -49,10 +55,20 @@ function App() {
         <Route path="/" element={<LandingPage />} />
 
         {/* Auth Routes */}
-        <Route path="/auth" element={<AuthPage />} />
-        <Route path="/login" element={<AuthPage />} />
-        <Route path="/signup" element={<AuthPage />} />
-        <Route path="/forgot-password" element={<AuthPage />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/auth/signup-user" element={<SignupUser />} />
+        <Route path="/auth/signup-seller" element={<SignupSeller />} />
+        <Route path="/auth/forgot-password" element={<ForgotPassword />} />
+        <Route
+          path="/auth/email-verification"
+          element={<EmailVerification />}
+        />
+        <Route
+          path="/auth/email-confirmation"
+          element={<EmailConfirmation />}
+        />
+        <Route path="/auth/reset-password" element={<ResetPassword />} />
+        <Route path="/" element={<Login />} />
 
         {/* Dashboard Routes */}
         <Route
@@ -64,7 +80,7 @@ function App() {
 
           {/* KYC Route */}
           <Route path="kyc" element={<KYCpage />} />
-            <Route path="basic" element={<KYCForm/>} />
+          <Route path="basic" element={<KYCForm />} />
           {/* Other Dashboard Pages */}
           <Route path="create-receipt" element={<CreateReciept />} />
           <Route path="view-receipts" element={<ViewReciept />} />

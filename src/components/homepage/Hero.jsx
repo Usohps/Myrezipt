@@ -1,4 +1,5 @@
 import Button from "../ui/Button";
+
 export default function Hero() {
   return (
     <div
@@ -18,10 +19,9 @@ export default function Hero() {
             anywhere. Hassle free & secure.
           </p>
           <div className=" flex items-center flex-col-reverse lg:flex-row md:justify-start gap-4">
-            <Button
-              label="Try Myrezipt for free"
-              className="outline-none bg-gradient-to-r  md:w-[300px]  from-[#776AFE] to-[#5045E6] p-2 rounded-xl text-white hover:opacity-90 transition duration-200"
-            />
+            <Button className="outline-none bg-gradient-to-r md:w-[300px] from-[#776AFE] to-[#5045E6] px-6 py-3 rounded-xl text-white hover:opacity-90 transition duration-200">
+              Try Rezipt for free
+            </Button>
             <img src="/users.svg" className="w-32" alt="users face display" />
           </div>
         </div>
