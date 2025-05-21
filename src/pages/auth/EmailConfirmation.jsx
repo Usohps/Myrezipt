@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import AuthLayout from "../../components/Auth/AuthLayout";
-import AuthForm from "../../components/Auth/AuthForm";
+import AuthLayout from "../../components/auth/AuthLayout";
+import AuthForm from "../../components/auth/AuthForm";
 
 const EmailConfirmation = () => {
   const location = useLocation();
