@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import AuthLayout from "../../components/Auth/AuthLayout";
-import AuthForm from "../../components/Auth/AuthForm";
+import AuthLayout from "../../components/auth/AuthLayout";
+import AuthForm from "../../components/auth/AuthForm";
 
 const SignupSeller = () => {
   const [formData, setFormData] = useState({
@@ -10,6 +10,7 @@ const SignupSeller = () => {
     password: "",
     userType: "seller",
   });
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -19,8 +20,12 @@ const SignupSeller = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Seller signup data:", formData);
-    navigate("/login");
+    setIsLoading(true);
+    setTimeout(() => {
+      console.log("Seller signup data:", formData);
+      setIsLoading(false);
+      navigate("/login");
+    }, 1000);
   };
 
   return (
@@ -47,6 +52,7 @@ const SignupSeller = () => {
             placeholder: "Enter your Business name",
             value: formData.businessName,
             onChange: handleChange,
+            required: true,
           },
           {
             label: "Email Address",
@@ -56,6 +62,7 @@ const SignupSeller = () => {
             placeholder: "Enter your email address",
             value: formData.email,
             onChange: handleChange,
+            required: true,
           },
           {
             label: "Password",
@@ -65,8 +72,7 @@ const SignupSeller = () => {
             placeholder: "Enter your password",
             value: formData.password,
             onChange: handleChange,
-            helpText:
-              "Password must contain UpperCase, 6 Alphabets, and a Special Character",
+            required: true,
           },
         ]}
         buttons={[
@@ -74,8 +80,8 @@ const SignupSeller = () => {
             text: "Sign Up",
             type: "submit",
             variant: "primary",
-            fullWidth: true,
             onClick: handleSubmit,
+            loading: isLoading,
           },
         ]}
         links={{
@@ -86,7 +92,6 @@ const SignupSeller = () => {
           },
         }}
         socialLogin
-        footerLinks
       />
     </AuthLayout>
   );

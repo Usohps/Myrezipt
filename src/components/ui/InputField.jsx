@@ -1,6 +1,15 @@
-import React from 'react';
+import React from "react";
 
-const InputField = ({ type, id, name, placeholder, value, onChange, required, readOnly }) => {
+const InputField = ({
+  type,
+  id,
+  name,
+  placeholder,
+  value,
+  onChange,
+  required,
+  readOnly,
+}) => {
   return (
     <input
       type={type}

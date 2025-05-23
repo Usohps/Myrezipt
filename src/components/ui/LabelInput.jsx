@@ -1,16 +1,15 @@
-import React from 'react';
-import InputField from './InputField'; // Your custom input component
+import InputField from "./InputField";
 
 const LabeledInput = ({
-  type = 'text',
-  label = '',
-  title = '',
+  type = "text",
+  label = "",
+  title = "",
   id,
   name,
   placeholder,
   required = false,
   readOnly = false,
-  labelClass = '',
+  labelClass = "",
   value,
   onChange,
 }) => {

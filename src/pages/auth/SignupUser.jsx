@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import AuthLayout from "../../components/Auth/AuthLayout";
-import AuthForm from "../../components/Auth/AuthForm";
+import AuthLayout from "../../components/auth/AuthLayout";
+import AuthForm from "../../components/auth/AuthForm";
 
 const SignupUser = () => {
   const [formData, setFormData] = useState({
@@ -66,8 +66,6 @@ const SignupUser = () => {
             placeholder: "Enter your password",
             value: formData.password,
             onChange: handleChange,
-            helpText:
-              "Password must contain UpperCase, 6 Alphabets, and a Special Character",
           },
         ]}
         buttons={[
