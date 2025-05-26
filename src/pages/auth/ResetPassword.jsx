@@ -20,13 +20,6 @@ const ResetPassword = () => {
     const hasUpperCase = /[A-Z]/.test(password);
     const hasMinLength = password.length >= 6;
     const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
-
-    let error = "";
-    if (!hasUpperCase) error += "Include an uppercase letter. ";
-    if (!hasMinLength) error += "At least 6 characters. ";
-    if (!hasSpecialChar) error += "Include a special character.";
-
-    return error.trim();
   };
 
   useEffect(() => {
@@ -78,8 +71,6 @@ const ResetPassword = () => {
             onChange: handleChange,
             icon: "⏰️",
             error: errors.password,
-            helpText:
-              "Password must contain UpperCase, 6 Alphabets, and a Special Character",
           },
           {
             label: "Confirm Password",
