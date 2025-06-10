@@ -118,7 +118,7 @@ const AuthForm = ({
             </div>
           </div>
           {/* Google Sign Up */}
-          <div className="mt-6">
+          <div className="mt-6 w-full flex justify-center">
             <GoogleLogin
               onSuccess={(credentialResponse) => {
                 const decodedResponse = jwtDecode(
